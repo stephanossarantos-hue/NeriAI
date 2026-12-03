@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131d">
+  <title>NERIAI</title>
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M5 10h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span>NERIAI</span>
+      </div>
+      <button id="newChat" class="new-chat">＋ New chat</button>
+      <div class="side-note">
+        <strong>Private browser AI</strong>
+        <p>The model runs on each visitor's device. No provider API key or paid AI server.</p>
+      </div>
+      <div class="side-bottom">
+        <span class="dot"></span><span id="engineStatus">AI not loaded</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="top-title">
+            <span class="mini-logo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M5 10h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            NERIAI <span class="pill">No API key</span>
+          </div>
+          <div class="top-subtitle">Your AI assistant for questions, files and web lookup</div>
+        </div>
+        <button id="loadModel" class="secondary">Load AI</button>
+      </header>
+
+      <section id="messages" class="messages" aria-live="polite">
+        <div class="welcome" id="welcome">
+          <div class="welcome-icon">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M5 10h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h1>What can I help with?</h1>
+          <p>Ask a question, attach a document, or turn on web lookup.</p>
+          <div class="suggestions">
+            <button class="suggestion">Explain how black holes work</button>
+            <button class="suggestion">Give me ideas for a small website</button>
+            <button class="suggestion">Summarise the causes of the French Revolution</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="composer-wrap">
+        <div id="fileChips" class="file-chips"></div>
+        <div class="composer">
+          <textarea id="prompt" rows="1" placeholder="Message NERIAI..." aria-label="Message NERIAI"></textarea>
+          <div class="composer-tools">
+            <div class="tool-left">
+              <label class="attach" for="fileInput">＋ <span>Attach files</span></label>
+              <input id="fileInput" type="file" accept=".txt,.md,.csv,.json,.pdf,.docx" multiple hidden>
+              <label class="web-toggle"><input id="webToggle" type="checkbox" checked> <span>Web lookup</span></label>
+            </div>
+            <button id="send" class="send" aria-label="Send message">↑</button>
+          </div>
+        </div>
+        <div class="disclaimer">AI runs on the visitor's device. First model download can be large; speed and compatibility depend on their device.</div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="./assets/app.js"></script>
+</body>
+</html>
